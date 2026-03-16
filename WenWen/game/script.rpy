@@ -29,7 +29,7 @@ show wenwen happy
 hide wenwen
 scene bg chocolate
 "He brings a nice box of chocolates."
-show wenwen
+show wenwen delighted
 "Wen Wen" "Here cousin, I got these for you!"
 
 scene bg shanghai
