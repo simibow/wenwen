@@ -3,7 +3,8 @@
 # Declare characters used by this game. The color argument colorizes the
 # name of the character.
 
-define e = Character("Eileen")
+define wenwen = Character("WenWen", color="#7DB9D2")
+define cousin = Character("Li Ming", color="#CCAFDB")
 
 
 # The game starts here.
@@ -20,14 +21,28 @@ label start:
     # replace it by adding a file named "eileen happy.png" to the images
     # directory.
 
-    show eileen happy
+    show wenwen normal
+"WenWen is a Chinese student who grew up abroad and speaks Chinese but has never lived in China. He’s visiting Shanghai for the first time to meet relatives and friends. "
+scene bg shanghai
+show wenwen happy
+"WenWen visits his cousin Li Ming at his home in Shanghai." 
+hide wenwen
+scene bg chocolate
+"He brings a nice box of chocolates."
+show wenwen
+"Wen Wen" "Here cousin, I got these for you!"
 
-    # These display lines of dialogue.
+scene bg shanghai
+show wenwen delighted at left
+show cousin normal at right
+"When WenWen gives it to Li Ming, something strange happens."
 
-    e "You've created a new Ren'Py game."
+"Li Ming" "No no, you don’t need to give me anything! You shouldn’t have!"
 
-    e "Once you add a story, pictures, and music, you can release it to the world!"
+"But WenWen knows Li Ming likes chocolate."
+
+"Li Ming" "*continues refusing*"
 
     # This ends the game.
 
-    return
+return
