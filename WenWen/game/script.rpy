@@ -15,15 +15,21 @@ scene bg room
 with fade
 show wenwen normal
 "WenWen is a Chinese student who grew up abroad and speaks Chinese but has never lived in China. He’s visiting Shanghai for the first time to meet relatives and friends. "
+
 scene bg shanghai
+with fade
 show wenwen happy
 "WenWen visits his cousin Li Ming at his home in Shanghai." 
 hide wenwen
+
 scene bg chocolate
+with fade
 "He brings a nice box of chocolates."
 show wenwen delighted
 wenwen "Hey, cousin! I brought something for you."
 
+scene bg shanghai
+with fade
 show cousin normal at right
 show wenwen delighted at left
 
