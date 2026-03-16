@@ -23,10 +23,24 @@ transform vcenter_center:
     xalign 0.5
     yalign 0.5
 
+# Story selection menu
+label start:
+
+scene bg shanghai
+with fade
+
+menu:
+    "Choose a story:"
+
+    "Story 1 - Chocolate Gift":
+        jump level_chocolate
+
+    "Story 2 - The bill battle":
+        jump level_bill_battle
 
 # Chocolate Gift Level - Start 
 # Story beginning
-label start:
+label level_chocolate:
 
 scene bg room:
     fit "cover"
@@ -308,5 +322,289 @@ with fade
 "Some gifts are given twice: once in the hand, and once in the understanding."
 # Final lesson - End 
 
-return
+jump start
 # Chocolate Gift Level - End
+
+# The bill battle story - Start
+label level_bill_battle:
+
+scene bg restaurant:
+    fit "cover"
+with fade
+
+play music "audio/restaurant_ambience.mp3" fadein 1.0
+show wenwen normal at vcenter_left
+show cousin normal at vcenter_right
+
+"Steam rises from bowls of noodles as WenWen and his cousin Li Ming finish lunch in a busy Shanghai noodle shop."
+
+hide cousin 
+show wenwen normal at truecenter
+"WenWen wipes his mouth with a napkin."
+
+show wenwen delighted at truecenter
+wenwen "That was really good."
+
+show wenwen normal at vcenter_left
+show cousin delighted at vcenter_right
+cousin "Of course. This place has the best noodles in the neighborhood."
+
+hide cousin
+hide wenwen
+play music "audio/restaurant_bell.mp3" fadeout 1.0
+"A waiter places the bill on the table."
+stop music
+
+show cousin normal at truecenter
+
+"Before WenWen can even look at it, Li Ming instantly grabs it."
+
+show cousin happy at truecenter
+cousin "I'll pay."
+
+hide cousin
+show wenwen confused at truecenter
+"WenWen freezes. Back home, everyone usually splits the bill."
+
+"What should WenWen do?"
+
+# DECISION POINT 1
+menu:
+    "How should WenWen respond?"
+
+    "A. Let Li Ming pay without protest.":
+        jump bill_choice_a
+
+    "B. Reach for the bill and insist on paying.":
+        jump bill_choice_b
+
+    "C. Suggest splitting the bill.":
+        jump bill_choice_c
+
+
+# CHOICE A
+label bill_choice_a:
+
+hide wenwen
+
+"Li Ming pays at the counter. He smiles politely and says nothing."
+
+scene bg restaurantfront
+with fade
+
+show wenwen normal at vcenter_left
+show cousin normal at vcenter_right
+
+"They walk outside. Li Ming seems friendly but slightly distant."
+
+hide wenwen
+show cousin normal at truecenter
+
+cousin "Next time we eat, maybe you can choose the restaurant."
+
+hide cousin
+show wenwen confused at truecenter
+
+"WenWen senses something slightly distant in Li Ming's tone."
+
+wenwen "(Did I do something wrong? He offered to pay...)"
+
+jump bill_reflection
+
+
+# CHOICE B
+label bill_choice_b:
+play music "audio/restaurant_ambience.mp3" fadein 1.0
+
+show wenwen normal at truecenter
+
+wenwen "No no, I'll pay."
+
+hide wenwen
+show cousin normal at truecenter
+
+"Li Ming immediately pulls the bill back."
+
+cousin "Impossible! You're visiting!"
+
+show wenwen happy at vcenter_left
+show cousin happy at vcenter_right
+
+"They both laugh as they tug the receipt back and forth."
+
+# DECISION POINT 2
+menu:
+    "How should WenWen continue?"
+
+    "A. Continue insisting that he will pay.":
+        jump bill_choice_b1
+
+    "B. Give up and let Li Ming pay.":
+        jump bill_choice_b2
+
+    "C. Suggest splitting the bill.":
+        jump bill_choice_c
+
+
+# CHOICE B1 (Best outcome)
+label bill_choice_b1:
+
+hide cousin
+show wenwen happy at truecenter
+
+wenwen "You paid yesterday. Today is my turn."
+
+hide wenwen
+show cousin happy at truecenter
+
+cousin "You're learning!"
+
+hide cousin
+"They continue the playful argument."
+
+"Eventually Li Ming wins and pays, but he looks pleased."
+
+show cousin happy at truecenter
+cousin "Next time, I'll let you win."
+
+stop music fadeout 1.0
+jump bill_reflection
+
+
+# CHOICE B2
+label bill_choice_b2:
+
+hide cousin
+show wenwen normal at truecenter
+
+wenwen "Okay okay, you pay."
+
+hide wenwen
+show cousin normal at truecenter
+
+"Li Ming shrugs and pays."
+
+stop music fadeout 1.0
+
+scene bg restaurantfront
+with fade
+hide cousin
+"They leave the restaurant."
+
+jump bill_reflection
+
+
+# CHOICE C
+label bill_choice_c:
+
+play music "audio/restaurant_ambience.mp3" fadein 1.0
+show wenwen normal at truecenter
+hide cousin
+
+wenwen "Why don't we split the bill?"
+
+hide wenwen
+show cousin confused at truecenter
+
+"Li Ming pauses, puzzled."
+
+cousin "Split? We're cousins."
+
+"He laughs awkwardly."
+
+cousin "This isn't business."
+stop music fadeout 1.0
+
+jump bill_reflection
+
+
+# REFLECTION SCENE
+label bill_reflection:
+
+scene bg room:
+    fit "cover"
+with fade
+
+show wenwen normal at truecenter
+
+"Later that evening, WenWen thinks about the lunch."
+
+show wenwen confused at truecenter
+
+wenwen "Why did Li Ming insist on paying and expect resistance?"
+
+menu:
+    "What is the real reason?"
+
+    "A. Because Chinese people dislike splitting bills.":
+        jump bill_wrong_a
+
+    "B. Because insisting on paying shows generosity and gives 'face'.":
+        jump bill_correct
+
+    "C. Because restaurants in China don't allow splitting bills.":
+        jump bill_wrong_c
+
+
+# WRONG ANSWER A
+label bill_wrong_a:
+
+show wenwen confused at truecenter
+
+wenwen "Maybe people here just dislike splitting bills..."
+
+"But that doesn't explain why Li Ming seemed to expect a little resistance."
+
+jump bill_lesson
+
+
+# WRONG ANSWER C
+label bill_wrong_c:
+
+show wenwen confused at truecenter
+
+wenwen "Maybe restaurants here don't allow splitting the bill."
+
+"But he remembers seeing other people arguing over the bill too."
+
+jump bill_lesson
+
+
+# CORRECT ANSWER
+label bill_correct:
+
+show wenwen happy at truecenter
+
+wenwen "Ah... it's about face."
+
+jump bill_lesson
+
+
+# FINAL LESSON
+label bill_lesson:
+
+scene bg lesson:
+    fit "cover"
+with fade
+
+"In many Chinese social situations, insisting on paying the bill is a way of showing generosity and maintaining 'face'."
+
+"Friends and family may playfully argue over who pays."
+
+"The ritual shows respect, generosity and care for the relationship."
+
+show wenwen delighted at truecenter
+
+wenwen "It's not really about the money."
+
+wenwen "It's about showing respect."
+
+scene bg black
+with fade
+
+"The bill isn't just payment."
+
+"It's a social dance."
+
+jump start
+# The bill battle story - End
