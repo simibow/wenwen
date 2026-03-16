@@ -1,4 +1,6 @@
-﻿# The script of the game goes in this file.
+﻿# The script of the game goes in this file
+
+# allowing changes on the background positioning !DO NOT CHANGE
 init python:
     config.gl_resize = True
 
@@ -8,6 +10,7 @@ init python:
 define wenwen = Character("WenWen", color="#7DB9D2")
 define cousin = Character("Li Ming", color="#CCAFDB")
 
+# custom positioning of the character at the vertical center !DO NOT CHANGE
 transform vcenter_left:
     xalign 0.0
     yalign 0.5
@@ -20,8 +23,9 @@ transform vcenter_center:
     xalign 0.5
     yalign 0.5
 
-# Chocolate Gift Level - Start 
 
+# Chocolate Gift Level - Start 
+# Story beginning
 label start:
 
 scene bg room:
@@ -68,6 +72,7 @@ cousin "*continues refusing* Really, I can't take this. It's too much!"
 hide cousin
 show wenwen sad at at vcenter_left
 "Now Wen Wen stands there, unsure. What should he do?"
+# Story beginning - End 
 
 # Player Choice Menu
 menu:
@@ -195,6 +200,7 @@ wenwen "Why did he refuse at first?"
 
 "Three possible answers drift through his mind."
 
+# player choice menu 
 menu:
     "What do you think? Why did Li Ming refuse the gift?"
 
@@ -220,6 +226,7 @@ wenwen "Maybe... they just don't like gifts?"
 "No. That's not right."
 
 jump reflection
+# Wrong Answer A - End
 
 # Wrong Answer B
 label wrong_answer_b:
@@ -236,6 +243,7 @@ show wenwen normal at truecenter
 "Just hesitation about... accepting."
 
 jump reflection
+# Wrong Answer B - End
 
 # Correct Answer C
 label correct_answer_c:
@@ -255,6 +263,7 @@ show wenwen delighted at truecenter
 "And by insisting, you show that your care runs even deeper."
 
 jump final_lesson
+# Correct Answer C - End
 
 # Reflection before final lesson (for wrong answers)
 label reflection:
@@ -268,6 +277,7 @@ show wenwen normal at truecenter
 "That's what he missed. That's what he now understands."
 
 jump final_lesson
+# Reflection - End
 
 # Final Lesson for All Paths
 label final_lesson:
@@ -296,6 +306,7 @@ scene bg black:
 with fade
 
 "Some gifts are given twice: once in the hand, and once in the understanding."
+# Final lesson - End 
 
 return
-
+# Chocolate Gift Level - End
