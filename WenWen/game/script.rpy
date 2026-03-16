@@ -70,7 +70,7 @@ show wenwen confused at vcenter_left
 cousin "*continues refusing* Really, I can't take this. It's too much!"
 
 hide cousin
-show wenwen sad at at vcenter_left
+show wenwen sad at vcenter_left
 "Now Wen Wen stands there, unsure. What should he do?"
 # Story beginning - End 
 
