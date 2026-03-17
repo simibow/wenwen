@@ -48,6 +48,7 @@ with fade
 show wenwen normal at truecenter
 "WenWen is a Chinese student who grew up abroad and speaks Chinese but has never lived in China. He’s visiting Shanghai for the first time to meet relatives and friends. "
 
+play music "audio/urban_sounds.mp3" fadein 1.0
 scene bg shanghai:
     fit "cover"
 with fade
@@ -58,9 +59,11 @@ hide wenwen
 scene bg chocolate:
     fit "cover"
 with fade
+play sound "audio/chocolate_wrapper.mp3"
 "He brings a nice box of chocolates."
 show wenwen delighted at truecenter
 wenwen "Hey, cousin! I brought something for you."
+stop sound
 
 scene bg shanghai:
     fit "cover"
@@ -117,6 +120,7 @@ cousin "Oh... okay..."
 hide cousin
 hide wenwen
 
+stop music
 scene bg black:
     fit "cover"
 with fade
@@ -148,6 +152,7 @@ cousin "Okay okay, thank you! That's very kind of you."
 show cousin delighted at vcenter_right
 show wenwen delighted at vcenter_left
 "He finally accepts the gift, and the tension dissolves into warmth."
+stop music
 
 scene bg black:
     fit "cover"
@@ -186,6 +191,7 @@ show wenwen delighted at vcenter_left
 hide wenwen 
 show cousin delighted at truecenter
 cousin "Thank you, cousin. Really. This means a lot."
+stop music
 
 scene bg black:
     fit "cover"
@@ -204,6 +210,7 @@ scene bg shanghai:
     fit "cover"
 with fade
 
+play music "audio/urban_sounds.mp3" fadein 1.0 loop
 "Later that evening, Wen Wen sits alone on the balcony of his hotel room."
 
 show wenwen normal at truecenter
@@ -238,7 +245,6 @@ wenwen "Maybe... they just don't like gifts?"
 "Li Ming's face afterward — when he finally accepted — wasn't the face of someone who disliked gifts. It was relief. Warmth."
 
 "No. That's not right."
-
 jump reflection
 # Wrong Answer A - End
 
@@ -255,7 +261,6 @@ show wenwen normal at truecenter
 "No. He saw Li Ming's eyes when the chocolates were mentioned. There was no fear. No hesitation about the gift itself."
 
 "Just hesitation about... accepting."
-
 jump reflection
 # Wrong Answer B - End
 
@@ -275,7 +280,7 @@ show wenwen delighted at truecenter
 "The refusal was an invitation — a dance where you show you care more about the person than the present."
 
 "And by insisting, you show that your care runs even deeper."
-
+stop music
 jump final_lesson
 # Correct Answer C - End
 
@@ -289,7 +294,7 @@ show wenwen normal at truecenter
 "By rejecting the first offer, you show humility and politeness. The gift is secondary. The relationship is primary."
 
 "That's what he missed. That's what he now understands."
-
+stop music
 jump final_lesson
 # Reflection - End
 
@@ -324,6 +329,8 @@ with fade
 
 jump start
 # Chocolate Gift Level - End
+
+
 
 # The bill battle story - Start
 label level_bill_battle:
