@@ -405,7 +405,7 @@ show cousin normal at vcenter_right
 "They walk outside. Li Ming seems friendly but slightly distant."
 
 hide wenwen
-show cousin normal at truecenter
+show cousin irritated at truecenter
 
 cousin "Next time we eat, maybe you can choose the restaurant."
 
