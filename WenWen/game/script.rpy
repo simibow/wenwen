@@ -23,20 +23,76 @@ transform vcenter_center:
     xalign 0.5
     yalign 0.5
 
+# Locked stories tracker
+default persistent.douyin_trends_unlocked = False
+
+# Unlock a new story screen
+# Here the user inputs a code to unlock a new story
+screen code_unlock():
+
+    tag menu
+    modal True
+    default code_input = ""
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        padding (30, 30)
+
+        vbox:
+            spacing 15
+
+            text "Enter Unlock Code" size 40
+
+            input value ScreenVariableInputValue("code_input") length 20
+
+            textbutton "Unlock":
+                action Function(check_code, code_input)
+
+            textbutton "Back":
+                action Return()
+
+            key "K_RETURN" action Function(check_code, code_input)
+
+# Unlock stories
+# Check if the code matches with the one set in the system
+init python:
+
+    def check_code(code):
+
+        code = code.strip().lower()
+
+        if code == "wenwen2":
+            persistent.douyin_trends_unlocked = True
+            renpy.notify("Story 3 Unlocked!")
+            # Redirect to Story 3      
+            renpy.hide_screen("code_unlock")
+            renpy.jump("level_douyin_trends")
+        else:
+            renpy.notify("Invalid code")
+
 # Story selection menu
 label start:
 
 scene bg shanghai
 with fade
 
-menu:
-    "Choose a story:"
+while True:
 
-    "Story 1 - Chocolate Gift":
-        jump level_chocolate
+    menu:
+        "Choose a story:"
 
-    "Story 2 - The bill battle":
-        jump level_bill_battle
+        "Story 1 - Chocolate Gift":
+            jump level_chocolate
+
+        "Story 2 - The bill battle":
+            jump level_bill_battle
+
+        "Story 3 - Douyin Trends" if persistent.douyin_trends_unlocked:
+            jump level_douyin_trends
+
+        "Story 3 - Douyin Trends 🔒" if not persistent.douyin_trends_unlocked:
+            call screen code_unlock
 
 # Chocolate Gift Level - Start 
 # Story beginning
@@ -615,3 +671,17 @@ with fade
 
 jump start
 # The bill battle story - End
+
+# The Douyin trends story - Start
+label level_douyin_trends:
+
+scene bg room:
+    fit "cover"
+with fade
+
+show wenwen normal at truecenter
+
+"WenWen is doomscrolling through Douyin, fascinated by trending videos in China."
+
+jump start
+# The Douyin trends story - End
