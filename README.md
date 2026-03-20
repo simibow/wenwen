@@ -45,28 +45,39 @@ git clone https://git.fhict.nl/I522259/wenwen.git
 ## User stories
 
 - [ ] As a user, I want to keep track of which stories I have unlocked so that I can track my progress and the cultural lessons I have learned.
+
 **Status:** Completed
+
 **How:** Uses persistent variables to store unlocked levels. The story levels menu dynamically updates when stories are unlocked ("🔒 locked" icon disappears).
 
 - [ ] As a user, I want to keep track of which stories I have unlocked so that I can track my progress and the cultural lessons I have learned.
+
 **Status:** Partially implemented
+
 **How:** Reflection scenes exist but there is no persistent tracking of learned concepts yet.
 
 - [ ] As a user, I want to make choices during Wen Wen’s story so that my decisions influence the outcome and I can explore different cultural outcomes.
+
 **Status:** Completed
+
 **How:** Branching dialogue is implemented using Ren’Py menu system. There are multiple endings per story.
 
 - [ ] As a user, I want to unlock cultural explanations after story events so that I understand the cultural concept behind the interaction.
+
 **Status:** Completed
+
 **How:** Reflection scenes after each level. Final lesson explains cultural concept (e.g. 面子)
 
 - [ ] As a user, I want to see all the available Wen Wen stories so that I know which cultural topics I can explore next.
+
 **Status:** Completed
+
 **How:** There is a central story selection menu, which shows all available stories.
 
 - [ ] As a user, I want to unlock new stories with my Wen Wen drink code, so that I can learn new cultural lessons.
-Status: Completed
+
 **Status:** Completed
+
 **How:** With an input field screen and a code validation system. Upon entering a valid code, a new level is unlocked and the story automatically starts.
 
 ## Future improvements
