@@ -129,7 +129,7 @@ show wenwen delighted at vcenter_left
 "As Wen Wen holds out the gift, something strange happens."
 
 hide wenwen
-show cousin angry at truecenter
+show cousin irritated at truecenter
 cousin "No no, you don't need to give me anything! You shouldn't have!"
 
 "He waves his hands, almost pushing the box back toward Wen Wen."
@@ -138,7 +138,7 @@ hide cousin
 show wenwen confused at vcenter_left
 "But Wen Wen knows Li Ming likes chocolate. He's seen the empty wrappers on his cousin's WeChat moments."
 
-show cousin angry at vcenter_right
+show cousin irritated at vcenter_right
 show wenwen confused at vcenter_left
 cousin "*continues refusing* Really, I can't take this. It's too much!"
 
